@@ -36,11 +36,18 @@ DJANGO_APPS = [
 
 LIBRARY_APPS = [
     'rest_framework',
+    'rest_framework_simplejwt',
     'drf_yasg',
     'django_ckeditor_5',
     'modeltranslation',
     "corsheaders",
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
 
 INSTALLED_APPS = [
     *THEME_APPS,
@@ -81,6 +88,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'core.wsgi.application'
 
+AUTH_USER_MODEL = 'testapp.User'
 
 
 AUTH_PASSWORD_VALIDATORS = [
